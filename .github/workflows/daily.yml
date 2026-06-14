@@ -1,0 +1,25 @@
+name: Deye Daily Optimizer
+
+on:
+  schedule:
+    - cron: '0 18 * * *'
+  workflow_dispatch:
+
+jobs:
+  optimize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Installi sõltuvused
+        run: pip install requests
+
+      - name: Käivita optimeerija
+        env:
+          SOLARMAN_EMAIL:    ${{ secrets.SOLARMAN_EMAIL }}
+          SOLARMAN_PASSWORD: ${{ secrets.SOLARMAN_PASSWORD }}
+        run: python optimizer.py
